@@ -44,7 +44,6 @@ function checkPasswordValidity(password: string) {
 		return 'no lowercase letter';
 	}
 
-	// eslint-disable-next-line unicorn/prefer-ternary
 	if (!/[A-Z]/.test(password)) {
 		return 'no uppercase letter';
 	}
