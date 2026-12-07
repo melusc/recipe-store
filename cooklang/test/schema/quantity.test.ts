@@ -62,6 +62,7 @@ test.for<[string, string]>([
 	['1/2%h', '1/2 h'],
 	['1 1/2%s', '1 1/2 s'],
 	['1 300/401%d', '1 300/401 d'],
+	['1-2%minute', '1-2 minute'],
 ])('Timer quantity stringify("%s") -> "%s"', ([input, output]) => {
 	const cooklangSource = `~{${input}}`;
 	const parsed = parseSection(cooklangSource);
@@ -83,7 +84,6 @@ test.for([
 	'100%m',
 	// Not number
 	'ten%minute',
-	'1-2%minute',
 ])('Invalid timer quantity %j', timerInput => {
 	const cooklangSource = `~{${timerInput}}`;
 	expect(() => {

@@ -81,8 +81,17 @@ exports[`Cookware quantity stringify("1-2") -> "1-2" 1`] = `
     "scalable": false,
     "unit": null,
     "value": {
-      "type": "text",
-      "value": "1-2",
+      "type": "range",
+      "value": {
+        "end": {
+          "type": "regular",
+          "value": 2,
+        },
+        "start": {
+          "type": "regular",
+          "value": 1,
+        },
+      },
     },
   },
 }
