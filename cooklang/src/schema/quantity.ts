@@ -38,12 +38,24 @@ const fractionNumberQuantity = object({
 }).readonly();
 
 /* @__PURE__ */
+const singleNumber = regularNumberQuantity.or(fractionNumberQuantity);
+
+type SingleNumber = z.infer<typeof singleNumber>;
+
+/* @__PURE__ */
 const numberQuantity = object({
 	type: literal('number'),
-	value: regularNumberQuantity.or(fractionNumberQuantity),
+	value: singleNumber,
 }).readonly();
 
-type NumberQuantity = z.infer<typeof numberQuantity>;
+/* @__PURE__ */
+const rangeQuantity = object({
+	type: literal('range'),
+	value: object({
+		start: singleNumber,
+		end: singleNumber,
+	}).readonly(),
+}).readonly();
 
 /* @__PURE__ */
 const textQuantity = object({
@@ -54,27 +66,40 @@ const textQuantity = object({
 /* @__PURE__ */
 export const quantitySchema = object({
 	unit: string().nullable(),
-	value: textQuantity.or(numberQuantity),
+	value: textQuantity.or(numberQuantity).or(rangeQuantity),
 	scalable: boolean(),
 }).readonly();
 
 export type Quantity = z.infer<typeof quantitySchema>;
 
-function stringifyNumberQuantity(quantity: NumberQuantity) {
-	if (quantity.value.type === 'regular') {
-		return quantity.value.value.toString(10);
+function stringifyNumber(number: SingleNumber) {
+	if (number.type === 'regular') {
+		return number.value.toString(10);
 	}
 
-	const {whole, num, den} = quantity.value.value;
+	const {whole, num, den} = number.value;
 
 	return whole ? `${whole} ${num}/${den}` : `${num}/${den}`;
 }
 
+function stringifyQuantityValue(value: Quantity['value']) {
+	switch (value.type) {
+		case 'text': {
+			return value.value;
+		}
+
+		case 'number': {
+			return stringifyNumber(value.value);
+		}
+
+		case 'range': {
+			return `${stringifyNumber(value.value.start)}-${stringifyNumber(value.value.end)}`;
+		}
+	}
+}
+
 export function stringifyQuantity(quantity: Quantity): string {
-	const stringified =
-		quantity.value.type === 'text'
-			? quantity.value.value
-			: stringifyNumberQuantity(quantity.value);
+	const stringified = stringifyQuantityValue(quantity.value);
 
 	const unit = quantity.unit ? ` ${quantity.unit}` : '';
 	return `${stringified}${unit}`;
