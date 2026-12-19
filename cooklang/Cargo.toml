@@ -9,7 +9,7 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 cooklang = "0.23.0"
-serde_json = "1.0.154"
+serde_json = "1.0.157"
 wasm-bindgen = "0.2.130"
 
 [profile.release]
