@@ -5,10 +5,10 @@
 	"devDependencies": {
 		"csso-cli": "^4.0.2",
 		"esbuild": "^0.28.2",
-		"sass": "^1.108.2"
+		"sass": "^1.109.0"
 	},
 	"engines": {
-		"node": "^26.14.0"
+		"node": "^26.15.0"
 	},
 	"exports": {
 		".": "./dist"
