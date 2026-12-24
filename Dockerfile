@@ -55,7 +55,8 @@ RUN rm -r /root/.cache /tmp/* /usr/local/lib/node_modules/
 COPY --from=builder /app/api/dist ./api/dist
 COPY --from=builder /app/backend/dist ./backend/dist
 COPY --from=builder /app/bootstrap/dist ./bootstrap/dist
-COPY --from=builder /app/cooklang/dist ./cooklang/dist
+COPY --from=builder /app/cooklang/dist/src ./cooklang/dist/src
+COPY --from=builder /app/cooklang/dist/wasm ./cooklang/dist/wasm
 COPY --from=builder /app/frontend/dist ./frontend/dist
 COPY --from=builder /app/frontend/static ./frontend/static
 COPY --from=builder /app/frontend/src/base.html ./frontend/src/base.html
