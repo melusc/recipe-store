@@ -19,7 +19,8 @@
 */
 
 import type {RequestHandler} from 'express';
-import rateLimitLib, {
+import {
+	rateLimit as rateLimitLibrary,
 	type Options as RateLimitOptions,
 	type RateLimitRequestHandler,
 } from 'express-rate-limit';
@@ -35,19 +36,19 @@ const baseOptions = {
 } satisfies Partial<RateLimitOptions>;
 
 export function rateLimit(): RequestHandler {
-	const staticLimiter = rateLimitLib({
+	const staticLimiter = rateLimitLibrary({
 		windowMs: 5 * 60 * 1000, // 5 minutes
 		limit: 500, // Limit each IP to 100 requests per window
 		...baseOptions,
 	});
 
-	const getLimiter = rateLimitLib({
+	const getLimiter = rateLimitLibrary({
 		windowMs: 5 * 60 * 1000,
 		limit: 100,
 		...baseOptions,
 	});
 
-	const postLimiter = rateLimitLib({
+	const postLimiter = rateLimitLibrary({
 		windowMs: 15 * 60 * 1000,
 		limit: 20,
 		...baseOptions,
