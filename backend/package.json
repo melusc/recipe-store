@@ -22,7 +22,7 @@
 	},
 	"scripts": {
 		"fmt": "eslint --fix",
-		"esbuild": "esbuild --outdir=dist --format=esm --platform=node --bundle --sourcemap --packages=external src/index.ts",
+		"esbuild": "node esbuild.ts",
 		"build": "tsc && pnpm esbuild",
 		"start": "node --env-file-if-exists ../.env dist/index.js",
 		"dev": "pnpm esbuild && pnpm start"
