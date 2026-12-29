@@ -1,5 +1,5 @@
 /*!
-	Copyright 2025 Luca Schnellmann <oss@lusc.ch>
+	Copyright 2026 Luca Schnellmann <oss@lusc.ch>
 
 	This file is part of recipe-store.
 
@@ -50,7 +50,10 @@ export function PasswordResetCopy({password}: {password: string}) {
 					</span>
 				</button>
 			</div>
-			<script src="/static/progressive-enhancement/copy-button.js"></script>
+			<script
+				src="/static/progressive-enhancement/copy-button.js"
+				type="module"
+			></script>
 		</div>
 	);
 }

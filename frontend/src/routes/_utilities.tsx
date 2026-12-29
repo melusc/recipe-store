@@ -1,5 +1,5 @@
 /*!
-	Copyright 2025 Luca Schnellmann <oss@lusc.ch>
+	Copyright 2026 Luca Schnellmann <oss@lusc.ch>
 
 	This file is part of recipe-store.
 
@@ -26,10 +26,7 @@ import {render} from 'preact-render-to-string';
 
 import {Header} from '../components/header.js';
 
-const baseHtml = await readFile(
-	new URL('../../src/base.html', import.meta.url),
-	'utf8',
-);
+const baseHtml = await readFile(new URL('base.html', import.meta.url), 'utf8');
 
 export type RouteCommon = {
 	requestUser: User | undefined;

@@ -1,5 +1,5 @@
 /*!
-	Copyright 2025 Luca Schnellmann <oss@lusc.ch>
+	Copyright 2026 Luca Schnellmann <oss@lusc.ch>
 
 	This file is part of recipe-store.
 
@@ -22,11 +22,16 @@ import esbuild from 'esbuild';
 
 await esbuild.build({
 	absWorkingDir: import.meta.dirname,
-	entryPoints: ['static/**/*'],
+	entryPoints: ['static/**/*', 'src/base.html', 'src/index.ts'],
 	logLevel: 'info',
 	minify: true,
 	platform: 'browser',
-	format: 'iife',
+	format: 'esm',
 	sourcemap: true,
-	outdir: 'dist/static',
+	outdir: 'dist',
+	bundle: true,
+	packages: 'external',
+	loader: {
+		'.html': 'copy',
+	},
 });

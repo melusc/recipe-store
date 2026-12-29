@@ -1,5 +1,5 @@
 /*!
-	Copyright 2025 Luca Schnellmann <oss@lusc.ch>
+	Copyright 2026 Luca Schnellmann <oss@lusc.ch>
 
 	This file is part of recipe-store.
 
@@ -95,7 +95,10 @@ export function RecipeImageInput({
 				</div>
 			</div>
 
-			<script src="/static/progressive-enhancement/recipe-form-image.js"></script>
+			<script
+				src="/static/progressive-enhancement/recipe-form-image.js"
+				type="module"
+			></script>
 		</>
 	);
 }

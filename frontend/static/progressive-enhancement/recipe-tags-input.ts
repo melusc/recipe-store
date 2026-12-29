@@ -1,5 +1,5 @@
 /*!
-	Copyright 2025 Luca Schnellmann <oss@lusc.ch>
+	Copyright 2026 Luca Schnellmann <oss@lusc.ch>
 
 	This file is part of recipe-store.
 
@@ -56,9 +56,8 @@ function splitIntoTags(shouldAddAll: boolean) {
 			continue;
 		}
 
-		const tag = tagTemplate.content.cloneNode(true) as HTMLElement;
-		tag.querySelector<HTMLInputElement>(':scope input[name="tags-js"]')!.value =
-			item;
+		const tag = tagTemplate.content.cloneNode(true) as DocumentFragment;
+		tag.querySelector<HTMLInputElement>('input[name="tags-js"]')!.value = item;
 		tagsInput.before(tag);
 	}
 

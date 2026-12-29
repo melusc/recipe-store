@@ -1,5 +1,5 @@
 /*!
-	Copyright 2025 Luca Schnellmann <oss@lusc.ch>
+	Copyright 2026 Luca Schnellmann <oss@lusc.ch>
 
 	This file is part of recipe-store.
 
@@ -75,7 +75,10 @@ export const renderRequiredPasswordChange = createRoute(
 						</button>
 					</form>
 
-					<script src="/static/progressive-enhancement/password-form.js"></script>
+					<script
+						src="/static/progressive-enhancement/password-form.js"
+						type="module"
+					></script>
 				</section>
 			</CenteredMain>
 		),

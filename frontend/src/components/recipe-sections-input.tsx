@@ -1,5 +1,5 @@
 /*!
-	Copyright 2025 Luca Schnellmann <oss@lusc.ch>
+	Copyright 2026 Luca Schnellmann <oss@lusc.ch>
 
 	This file is part of recipe-store.
 
@@ -117,7 +117,10 @@ export function RecipeSectionsInput({
 				</button>
 			</div>
 
-			<script src="/static/progressive-enhancement/recipe-sections-input.js"></script>
+			<script
+				src="/static/progressive-enhancement/recipe-sections-input.js"
+				type="module"
+			></script>
 		</>
 	);
 }

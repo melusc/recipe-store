@@ -1,5 +1,5 @@
 /*!
-	Copyright 2025 Luca Schnellmann <oss@lusc.ch>
+	Copyright 2026 Luca Schnellmann <oss@lusc.ch>
 
 	This file is part of recipe-store.
 
@@ -92,7 +92,10 @@ export function RecipeTagsInput({tags}: {tags: readonly string[] | undefined}) {
 				</div>
 			</div>
 
-			<script src="/static/progressive-enhancement/recipe-tags-input.js"></script>
+			<script
+				src="/static/progressive-enhancement/recipe-tags-input.js"
+				type="module"
+			></script>
 		</>
 	);
 }

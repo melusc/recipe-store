@@ -1,5 +1,5 @@
 /*!
-	Copyright 2025 Luca Schnellmann <oss@lusc.ch>
+	Copyright 2026 Luca Schnellmann <oss@lusc.ch>
 
 	This file is part of recipe-store.
 
@@ -43,7 +43,10 @@ export const renderAccountEdit = createRoute(
 						errors={errors}
 					/>
 
-					<script src="/static/progressive-enhancement/password-form.js"></script>
+					<script
+						src="/static/progressive-enhancement/password-form.js"
+						type="module"
+					></script>
 
 					<a href="/account/delete" class="btn btn-danger w-100 mt-3">
 						Delete Account

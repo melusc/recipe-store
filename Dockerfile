@@ -1,3 +1,22 @@
+# Copyright 2026 Luca Schnellmann <oss@lusc.ch>
+
+# This file is part of recipe-store.
+
+# This program is free software: you can redistribute it
+# and/or modify it under the terms of the GNU General Public
+# License as published by the Free Software Foundation,
+# either version 3 of the License, or (at your option)
+# any later version.
+
+# This program is distributed in the hope that it will be
+# useful, but WITHOUT ANY WARRANTY; without even the implied
+# warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR
+# PURPOSE. See the GNU General Public License for more details.
+
+# You should have received a copy of the GNU General Public
+# License along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+
 FROM node:26.15.0-trixie-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818 AS node-base
 
 FROM rust:1.100.1-slim-trixie@sha256:391b75c3f92c9be38199a8c5b93a4e05394f1b33e288aac99f327706f918a578 AS builder
@@ -57,9 +76,7 @@ COPY --from=builder /app/backend/dist ./backend/dist
 COPY --from=builder /app/bootstrap/dist ./bootstrap/dist
 COPY --from=builder /app/cooklang/dist/src ./cooklang/dist/src
 COPY --from=builder /app/cooklang/dist/wasm ./cooklang/dist/wasm
-COPY --from=builder /app/frontend/dist ./frontend/dist
-COPY --from=builder /app/frontend/static ./frontend/static
-COPY --from=builder /app/frontend/src/base.html ./frontend/src/base.html
+COPY --from=builder --exclude=**/*.d.ts /app/frontend/dist ./frontend/dist
 
 RUN mkdir /app/data
 

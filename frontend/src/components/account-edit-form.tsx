@@ -1,5 +1,5 @@
 /*!
-	Copyright 2025 Luca Schnellmann <oss@lusc.ch>
+	Copyright 2026 Luca Schnellmann <oss@lusc.ch>
 
 	This file is part of recipe-store.
 
@@ -161,7 +161,10 @@ export function AccountEditForm({
 						/>
 					</div>
 
-					<script src="/static/progressive-enhancement/password-form.js"></script>
+					<script
+						src="/static/progressive-enhancement/password-form.js"
+						type="module"
+					></script>
 				</>
 			)}
 
